@@ -2,6 +2,7 @@ import React from 'react'
 import skincare from '../util/skincare'
 import { Swiper, SwiperSlide} from "swiper/react"
 import "swiper/css"
+import './styles/SkinCare.scss'
 
 const SkinCare = () => {
   return (
@@ -26,11 +27,15 @@ const SkinCare = () => {
           loop={true}
           className='skincare-slider'>
             {skincare.map((sl)=>(
-              <SwiperSlide key={sl.id}>
+
+              <SwiperSlide 
+              style={{backgroundImage:`url(${sl.image})`}}
+              key={sl.id} >
                 <a href={sl.link}>
                   {sl.id}
                 </a>
               </SwiperSlide>
+
             ))}
           </Swiper>
         </div>

@@ -1,5 +1,6 @@
-
 import { useState ,useEffect} from 'react'
+import AOS from 'aos'
+import 'aos/dist/aos.css'
 import './styles/main.scss'
 import Header from './components/Header'
 import Hero from './sections/Hero'
@@ -18,6 +19,12 @@ function App() {
 
   useEffect(()=>{
 
+    AOS.init({
+      duration: 1000,
+      once: false,
+      offset: 100,
+    });
+
     const handleScroll =()=>{
       const scrollTop=window.scrollY
 
@@ -28,6 +35,7 @@ function App() {
 
     window.addEventListener('scroll',handleScroll)
 
+    return () => window.removeEventListener('scroll', handleScroll)
   },[])
 
   const upTopBanner =()=>{
